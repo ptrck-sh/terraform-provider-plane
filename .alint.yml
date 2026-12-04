@@ -13,3 +13,9 @@ ignore:
   - ".git/**"
   - ".cache/**"
   - "dist/**"
+
+# Lets the central policy use `ignore:` and create files (alint >= 0.24).
+# Same URLs as in `extends:`, without the hash. Renovate bumps both.
+trusted_extends:
+  # renovate: datasource=gitlab-tags depName=ptrck-sh/templates/project-template-default
+  - https://gitlab.com/ptrck-sh/templates/project-template-default/-/raw/1.2.1/.alint/base.yml
