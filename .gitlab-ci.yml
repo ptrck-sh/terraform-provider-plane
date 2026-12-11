@@ -6,13 +6,13 @@ stages:
   - release
 
 include:
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/base@1.0.0
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/base@1.0.1
     inputs:
       runner_tags: [homelab]
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/pre-commit@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/security@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/alint@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/go@1.0.0
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/pre-commit@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/security@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/alint@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/go@1.0.1
     inputs:
       gofmt_dirs: "main.go internal/"
 
@@ -22,7 +22,7 @@ include:
 go:build:
   stage: build
   image:
-    name: goreleaser/goreleaser:v2.20.3
+    name: goreleaser/goreleaser:v2.20.6
     entrypoint: [""]
   variables:
     GITLAB_TOKEN: $CI_JOB_TOKEN
